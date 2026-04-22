@@ -26,7 +26,7 @@ export default function AddDestination() {
     formData.append('image', imageFile); formData.append('author', currentUser); 
 
     try {
-      const response = await fetch('http://localhost:5000/api/places', {
+      const response = await fetch('https://travelbharat-backend-y5b7.onrender.com/api/places', {
         method: 'POST', body: formData, 
       });
       if (response.ok) navigate('/admin/dashboard'); else alert("Upload Failed.");

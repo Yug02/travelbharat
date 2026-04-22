@@ -11,7 +11,7 @@ export default function PlaceDetails() {
     window.scrollTo(0, 0);
     const fetchPlaceDetails = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/places/${id}`);
+        const res = await fetch(`https://travelbharat-backend-y5b7.onrender.com/api/places/${id}`);
         setPlace(await res.json()); setLoading(false);
       } catch (err) { console.error(err); setLoading(false); }
     }; fetchPlaceDetails();

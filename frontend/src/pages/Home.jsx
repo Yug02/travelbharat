@@ -29,7 +29,7 @@ export default function Home() {
       if (category) queryParams.append('category', category);
       if (stateFilter) queryParams.append('state', stateFilter);
 
-      const response = await fetch(`http://localhost:5000/api/places?${queryParams.toString()}`);
+      const response = await fetch(`https://travelbharat-backend-y5b7.onrender.com/api/places?${queryParams.toString()}`);
       const data = await response.json();
       setPlaces(data);
     } catch (error) {
@@ -48,7 +48,7 @@ export default function Home() {
     setSearchTerm('');
     setCategory('');
     setStateFilter('');
-    fetch('http://localhost:5000/api/places')
+    fetch('https://travelbharat-backend-y5b7.onrender.com/api/places')
       .then(res => res.json())
       .then(data => setPlaces(data));
   };

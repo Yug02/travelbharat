@@ -10,7 +10,7 @@ export default function DestinationDetail() {
   useEffect(() => {
     const fetchPlaceDetails = async () => {
       try {
-        const response = await fetch(`http://localhost:5000/api/places/${id}`);
+        const response = await fetch(`https://travelbharat-backend-y5b7.onrender.com/api/places/${id}`);
         const data = await response.json();
         setPlace(data);
       } catch (err) {

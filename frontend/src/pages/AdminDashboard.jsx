@@ -14,7 +14,7 @@ export default function AdminDashboard() {
 
   const fetchMyPlaces = async () => {
     try {
-      const response = await fetch('http://localhost:5000/api/places');
+      const response = await fetch('https://travelbharat-backend-y5b7.onrender.com/api/places');
       const allData = await response.json();
       setMyPlaces(allData.filter(place => place.author === currentUser));
     } catch (error) { console.error("Error:", error); }
@@ -24,7 +24,7 @@ export default function AdminDashboard() {
     const isConfirmed = window.confirm("Are you sure you want to delete this destination?");
     if (isConfirmed) {
       try {
-        const response = await fetch(`http://localhost:5000/api/places/${id}`, { method: 'DELETE' });
+        const response = await fetch(`https://travelbharat-backend-y5b7.onrender.com/api/places/${id}`, { method: 'DELETE' });
         if (response.ok) setMyPlaces(myPlaces.filter(place => place._id !== id));
       } catch (error) { console.error("Error:", error); }
     }

@@ -15,7 +15,7 @@ export default function EditDestination() {
     if (!localStorage.getItem('adminToken')) return navigate('/admin/login');
     const fetchPlace = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/api/places/${id}`); const data = await res.json();
+        const res = await fetch(`https://travelbharat-backend-y5b7.onrender.com/api/places/${id}`); const data = await res.json();
         setName(data.name); setCity(data.city); setState(data.state); setCategory(data.category); setDescription(data.description);
         setBestTime(data.bestTime || ''); setNearbyPlaces(data.nearbyPlaces || '');
         setEntryFee(data.entryFee || ''); setTimings(data.timings || ''); setMapLink(data.mapLink || '');
@@ -33,7 +33,7 @@ export default function EditDestination() {
     if (imageFile) formData.append('image', imageFile); 
 
     try {
-      const response = await fetch(`http://localhost:5000/api/places/${id}`, { method: 'PUT', body: formData });
+      const response = await fetch(`https://travelbharat-backend-y5b7.onrender.com/api/places/${id}`, { method: 'PUT', body: formData });
       if (response.ok) navigate('/admin/dashboard'); else alert("Update Failed");
     } catch (error) { console.error(error); } finally { setLoading(false); }
   };
